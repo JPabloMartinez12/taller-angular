@@ -1,0 +1,56 @@
+<div class="container mt-4">
+  <div class="row">
+    <div class="col-md-8">
+      <h2>Series</h2>
+
+      <table class="table table-striped">
+        <thead class="table-dark">
+          <tr>
+            <th>#</th>
+            <th>Name</th>
+            <th>Channel</th>
+            <th>Seasons</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let s of series">
+            <td>{{ s.id }}</td>
+            <td>
+              <a href="javascript:void(0)" (click)="seleccionarSerie(s)">
+                {{ s.name }}
+              </a>
+            </td>
+            <td>{{ s.channel }}</td>
+            <td [class.text-danger]="s.seasons > 6">
+              {{ s.seasons }}
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p><strong>Promedio de temporadas:</strong> {{ promedioTemporadas }}</p>
+    </div>
+
+    <div class="col-md-4" *ngIf="selectedSerie">
+      <div class="card">
+        <img
+          [src]="selectedSerie.poster"
+          class="card-img-top"
+          [alt]="selectedSerie.name"
+        />
+        <div class="card-body">
+          <h5 class="card-title">{{ selectedSerie.name }}</h5>
+          <p class="card-text">{{ selectedSerie.description }}</p>
+          <a
+            [href]="selectedSerie.webpage"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-primary"
+          >
+            Ver más
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
